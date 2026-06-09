@@ -5,6 +5,7 @@ const SESSION_MAX_AGE = 60 * 60 * 24 * 14;
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const missingConfig = getMissingConfig(context.env);
 
   if (url.pathname === "/auth/login") {
     return redirectToLogin(url, context.env);
@@ -19,6 +20,10 @@ export async function onRequest(context) {
   }
 
   if (isAssetRequest(url.pathname)) {
+    return context.next();
+  }
+
+  if (missingConfig.length > 0 && !hasOAuthCallback(url)) {
     return context.next();
   }
 
