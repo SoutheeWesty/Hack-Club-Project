@@ -33,13 +33,26 @@ Login uses the OAuth app dashboard shown in your screenshots.
 Steps:
 
 1. Go to <https://hackatime.hackclub.com/oauth/applications> and create an OAuth application.
-2. Use `https://YOUR-PAGES-DOMAIN.pages.dev/auth/callback` as the redirect URI.
+2. Use your Cloudflare site root as the redirect URI. For the app in your screenshot, use:
+
+   ```text
+   https://anywebsite.beta-test.workers.dev/
+   ```
+
 3. In Cloudflare Pages → Settings → Environment variables, add:
    - `HACKATIME_CLIENT_ID`: your OAuth app UID
    - `HACKATIME_CLIENT_SECRET`: your OAuth app secret
    - `COOKIE_SECRET`: a long random string for signing sessions
 4. Redeploy the Pages project.
 5. Friends can click “Log in” and the Pages Function exchanges the returned `code` for tokens at `https://hackatime.hackclub.com/oauth/token`.
+
+Do not use a secret from a screenshot. Rotate the OAuth app secret, then paste the new value into Cloudflare as `HACKATIME_CLIENT_SECRET`.
+
+To make a `COOKIE_SECRET`, run:
+
+```bash
+openssl rand -base64 32
+```
 
 ## Make it easy for friends
 
