@@ -18,6 +18,7 @@
           <span>AnyWebsite</span>
         </a>
         <div class="nav-links">
+          <a href="#launcher">Try a link</a>
           <a href="#resources">Resources</a>
           <a href="#auth">Login</a>
           <a href="#friends">Friends</a>
@@ -35,7 +36,8 @@
             trust, and use your login setup to keep the portal private.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#resources">Browse links</a>
+            <a class="button primary" href="#launcher">Try a website</a>
+            <a class="button secondary" href="#resources">Browse links</a>
             <a class="button secondary" href="#friends">Copy friend steps</a>
           </div>
         </div>
@@ -74,8 +76,8 @@
             <span class="step">2</span>
             <h3>Add your websites</h3>
             <p>
-              Edit the resource list with the websites you want friends to open
-              from the portal.
+              Paste a link to preview it when the website allows embedding, or
+              save it as a shortcut.
             </p>
           </article>
           <article class="card">
@@ -86,6 +88,57 @@
               short guide below.
             </p>
           </article>
+        </div>
+      </section>
+
+      <section id="launcher" class="section launcher-panel" aria-labelledby="launcher-title">
+        <div class="launcher-copy">
+          <p class="eyebrow">Paste a website</p>
+          <h2 id="launcher-title">Preview links that allow embedding</h2>
+          <p>
+            Paste any normal <code>https://</code> link to try it in the built-in
+            preview. Some websites choose not to load in iframes; when that
+            happens, use the direct open button instead.
+          </p>
+          <p class="notice">
+            This preview respects browser, website, family, school, and network
+            safety rules. It does not bypass blocked websites.
+          </p>
+        </div>
+
+        <div class="launcher-workspace">
+          <form id="linkForm" class="link-form">
+            <label>
+              Website URL
+              <input id="linkInput" name="link" inputmode="url" placeholder="https://example.com" />
+            </label>
+            <div class="launcher-actions">
+              <button class="button primary" type="submit">Preview link</button>
+              <button id="saveLink" class="button secondary" type="button">Save shortcut</button>
+            </div>
+            <p id="linkMessage" class="form-message" role="status"></p>
+          </form>
+
+          <div class="preview-shell">
+            <div class="preview-toolbar">
+              <strong id="previewTitle">No preview loaded</strong>
+              <a id="previewLink" class="button secondary" href="#" target="_blank" rel="noreferrer">
+                Open directly
+              </a>
+            </div>
+            <iframe
+              id="previewFrame"
+              title="Website preview"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+            ></iframe>
+          </div>
+
+          <div>
+            <h3>Saved shortcuts</h3>
+            <div id="savedLinks" class="saved-links" aria-live="polite"></div>
+          </div>
         </div>
       </section>
 
@@ -149,7 +202,7 @@
           <ol id="friendSteps">
             <li>Open the AnyWebsite link I send you.</li>
             <li>Log in when the page asks you to.</li>
-            <li>Pick a website card from the portal.</li>
+            <li>Paste a website link or pick a saved website card from the portal.</li>
             <li>If a link is not listed, send me a request so I can review and add it.</li>
           </ol>
           <button id="copySteps" class="button secondary" type="button">Copy steps</button>

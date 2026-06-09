@@ -8,6 +8,8 @@ This project intentionally avoids proxying or bypassing Microsoft Family, school
 
 - A responsive static website in `index.html`, `styles.css`, and `script.js`.
 - Cloudflare Pages Functions for OAuth login.
+- A paste-a-link preview iframe for websites that allow embedding.
+- Local saved shortcuts for friends on their own devices.
 - A curated website shortcut grid.
 - Copyable steps you can send to friends.
 - A deployment checklist for Cloudflare Pages.
@@ -46,9 +48,11 @@ After deploying, send this:
 ```text
 1. Open the AnyWebsite link I send you.
 2. Log in when the page asks you to.
-3. Pick a website card from the portal.
+3. Paste a website link or pick a saved website card from the portal.
 4. If a link is not listed, send me a request so I can review and add it.
 ```
+
+The iframe preview follows normal browser and website rules. If a website blocks embedding, use the “Open directly” button instead.
 
 ## Deploy
 
