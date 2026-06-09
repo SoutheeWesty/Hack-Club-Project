@@ -165,6 +165,10 @@
             UID and secret as Cloudflare environment variables, then friends can
             use the login button without seeing any private credentials.
           </p>
+          <p>
+            Use your Cloudflare site root as the callback URL, for example
+            <code>https://anywebsite.beta-test.workers.dev/</code>.
+          </p>
         </div>
 
         <div class="login-card">
@@ -183,6 +187,10 @@
             <div>
               <dt>COOKIE_SECRET</dt>
               <dd>A long random value for signing sessions</dd>
+            </div>
+            <div>
+              <dt>Callback URL</dt>
+              <dd>Your Cloudflare site root, ending with <code>/</code></dd>
             </div>
           </dl>
         </div>

@@ -5,12 +5,13 @@ const SESSION_MAX_AGE = 60 * 60 * 24 * 14;
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const missingConfig = getMissingConfig(context.env);
 
   if (url.pathname === "/auth/login") {
     return redirectToLogin(url, context.env);
   }
 
-  if (url.pathname === "/auth/callback") {
+  if (url.pathname === "/auth/callback" || hasOAuthCallback(url)) {
     return handleCallback(context.request, context.env);
   }
 
@@ -19,6 +20,10 @@ export async function onRequest(context) {
   }
 
   if (isAssetRequest(url.pathname)) {
+    return context.next();
+  }
+
+  if (missingConfig.length > 0 && !hasOAuthCallback(url)) {
     return context.next();
   }
 
@@ -41,7 +46,7 @@ function redirectToLogin(currentUrl, env) {
     });
   }
 
-  const redirectUri = `${currentUrl.origin}/auth/callback`;
+  const redirectUri = getRedirectUri(currentUrl);
   const state = crypto.randomUUID();
   const authUrl = new URL(AUTHORIZATION_URL);
   authUrl.searchParams.set("client_id", env.HACKATIME_CLIENT_ID);
@@ -82,7 +87,7 @@ async function handleCallback(request, env) {
     client_id: env.HACKATIME_CLIENT_ID,
     client_secret: env.HACKATIME_CLIENT_SECRET,
     code,
-    redirect_uri: `${url.origin}/auth/callback`,
+    redirect_uri: getRedirectUri(url),
     grant_type: "authorization_code",
   });
 
@@ -219,6 +224,14 @@ function getMissingConfig(env) {
   return ["HACKATIME_CLIENT_ID", "HACKATIME_CLIENT_SECRET", "COOKIE_SECRET"].filter(
     (key) => !env[key],
   );
+}
+
+function getRedirectUri(url) {
+  return `${url.origin}/`;
+}
+
+function hasOAuthCallback(url) {
+  return url.searchParams.has("code") || url.searchParams.has("state");
 }
 
 function isAssetRequest(pathname) {
