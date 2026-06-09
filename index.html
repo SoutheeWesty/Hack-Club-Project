@@ -5,50 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="A Hack Club-authenticated portal for sharing approved learning resources with friends."
+      content="AnyWebsite is a clean, Cloudflare-ready launchpad for sharing approved websites with friends."
     />
-    <title>Hack Club Resource Portal</title>
+    <title>AnyWebsite</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="hero">
       <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="Hack Club Resource Portal home">
-          <span class="brand-mark" aria-hidden="true">H</span>
-          <span>Hack Club Resource Portal</span>
+        <a class="brand" href="#top" aria-label="AnyWebsite home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>AnyWebsite</span>
         </a>
         <div class="nav-links">
           <a href="#resources">Resources</a>
-          <a href="#auth">Auth setup</a>
+          <a href="#auth">Login</a>
           <a href="#friends">Friends</a>
+          <a class="nav-login" href="/auth/login">Log in</a>
         </div>
       </nav>
 
       <section id="top" class="hero-grid">
         <div>
-          <p class="eyebrow">Safe sharing for your club</p>
-          <h1>Share approved websites with friends after Hack Club sign-in.</h1>
+          <p class="eyebrow">A simple website launchpad</p>
+          <h1>All your favourite sites in one place.</h1>
           <p class="hero-copy">
-            Build a simple portal for learning links, game-dev tools, coding docs,
-            and project inspiration. Friends sign in with Hack Club, then follow
-            the portal steps to open resources your club has approved.
+            AnyWebsite gives your friends one clean page for the websites you
+            want to share. Deploy it on Cloudflare Pages, add the links you
+            trust, and use your login setup to keep the portal private.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#auth">Set up Hack Club auth</a>
+            <a class="button primary" href="#resources">Browse links</a>
             <a class="button secondary" href="#friends">Copy friend steps</a>
           </div>
         </div>
 
-        <aside class="status-card" aria-label="Portal safety scope">
+        <aside class="status-card" aria-label="Portal highlights">
           <p class="status-label">Built for</p>
           <ul>
-            <li>Club-approved learning links</li>
-            <li>Hack Club identity checks</li>
+            <li>Cloudflare Pages hosting</li>
+            <li>Private login before sharing</li>
             <li>Easy setup for friends</li>
           </ul>
           <p class="notice">
-            This project is not a proxy and does not bypass family, school, or
-            network safety controls.
+            AnyWebsite is a portal for approved links. It does not bypass
+            family, school, or network safety controls.
           </p>
         </aside>
       </section>
@@ -58,31 +59,31 @@
       <section class="section intro" aria-labelledby="how-it-works-title">
         <div>
           <p class="eyebrow">How it works</p>
-          <h2 id="how-it-works-title">A safer pattern for shared access</h2>
+          <h2 id="how-it-works-title">Publish, protect, and share</h2>
         </div>
         <div class="cards three">
           <article class="card">
             <span class="step">1</span>
-            <h3>Create a Hack Club OAuth app</h3>
+            <h3>Deploy to Cloudflare</h3>
             <p>
-              Register your portal, add your redirect URL, and keep the client
-              secret only on your backend or serverless function.
+              Connect the GitHub repo to Cloudflare Pages and publish the static
+              site with no build command.
             </p>
           </article>
           <article class="card">
             <span class="step">2</span>
-            <h3>Approve resources</h3>
+            <h3>Add your websites</h3>
             <p>
-              Add links your club wants to share, with notes about what each site
-              is for and when friends should use it.
+              Edit the resource list with the websites you want friends to open
+              from the portal.
             </p>
           </article>
           <article class="card">
             <span class="step">3</span>
             <h3>Invite friends</h3>
             <p>
-              Send the portal link, ask friends to sign in with Hack Club, and
-              give them the short guide below.
+              Send the portal link, ask friends to log in, and give them the
+              short guide below.
             </p>
           </article>
         </div>
@@ -91,8 +92,8 @@
       <section id="resources" class="section" aria-labelledby="resources-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Approved resources</p>
-            <h2 id="resources-title">Start with useful learning links</h2>
+            <p class="eyebrow">Website shortcuts</p>
+            <h2 id="resources-title">Add the sites your friends use most</h2>
           </div>
           <label class="search">
             <span>Filter links</span>
@@ -104,31 +105,34 @@
 
       <section id="auth" class="section auth-panel" aria-labelledby="auth-title">
         <div>
-          <p class="eyebrow">Hack Club authorization</p>
-          <h2 id="auth-title">Generate your sign-in link</h2>
+          <p class="eyebrow">Login setup</p>
+          <h2 id="auth-title">Protect the portal with login</h2>
           <p>
-            Hack Club Auth uses OAuth/OIDC. This static page can start the login
-            flow, but a real production portal must exchange the returned code
-            on a backend so your client secret is never exposed in the browser.
+            AnyWebsite uses Cloudflare Pages Functions for login. Add your app
+            UID and secret as Cloudflare environment variables, then friends can
+            use the login button without seeing any private credentials.
           </p>
         </div>
 
-        <form class="auth-form" id="authForm">
-          <label>
-            Client ID
-            <input id="clientId" name="clientId" autocomplete="off" placeholder="Paste your Hack Club client ID" />
-          </label>
-          <label>
-            Redirect URI
-            <input id="redirectUri" name="redirectUri" type="url" />
-          </label>
-          <label>
-            Scopes
-            <input id="scopes" name="scopes" value="openid profile email" />
-          </label>
-          <button class="button primary" type="submit">Open Hack Club sign-in</button>
-          <p id="authMessage" class="form-message" role="status"></p>
-        </form>
+        <div class="login-card">
+          <a class="button primary" href="/auth/login">Log in</a>
+          <a class="button secondary" href="/auth/logout">Log out</a>
+          <p id="loginMessage" class="form-message" role="status"></p>
+          <dl class="env-list">
+            <div>
+              <dt>HACKATIME_CLIENT_ID</dt>
+              <dd>Your OAuth app UID</dd>
+            </div>
+            <div>
+              <dt>HACKATIME_CLIENT_SECRET</dt>
+              <dd>Your OAuth app secret</dd>
+            </div>
+            <div>
+              <dt>COOKIE_SECRET</dt>
+              <dd>A long random value for signing sessions</dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       <section id="friends" class="section friend-panel" aria-labelledby="friends-title">
@@ -137,15 +141,15 @@
           <h2 id="friends-title">Steps for your friends</h2>
           <p>
             Copy this guide into Slack, Discord, or a group chat after you deploy
-            the site and finish the Hack Club auth setup.
+            the site and finish login setup.
           </p>
         </div>
 
         <div class="friend-steps">
           <ol id="friendSteps">
-            <li>Open the portal link I send you.</li>
-            <li>Click “Set up Hack Club auth” and sign in with your Hack Club account.</li>
-            <li>Pick an approved resource card from the portal.</li>
+            <li>Open the AnyWebsite link I send you.</li>
+            <li>Log in when the page asks you to.</li>
+            <li>Pick a website card from the portal.</li>
             <li>If a link is not listed, send me a request so I can review and add it.</li>
           </ol>
           <button id="copySteps" class="button secondary" type="button">Copy steps</button>
@@ -159,17 +163,17 @@
           <h2 id="deploy-title">Launch it quickly</h2>
         </div>
         <ol class="checklist">
-          <li>Deploy this repository with GitHub Pages, Netlify, Vercel, or another static host.</li>
-          <li>Create a Hack Club OAuth app at <a href="https://auth.hackclub.com" rel="noreferrer">auth.hackclub.com</a>.</li>
-          <li>Set the OAuth redirect URI to your deployed callback URL.</li>
-          <li>Add a tiny backend/serverless callback to exchange the OAuth code securely.</li>
+          <li>Create a Cloudflare Pages project from this GitHub repository.</li>
+          <li>Set the build command to empty and the output directory to <code>/</code>.</li>
+          <li>Set your OAuth redirect URI to your Cloudflare Pages URL.</li>
+          <li>Use the included Pages Function to exchange the OAuth code securely.</li>
           <li>Share the deployed portal URL and friend steps with your group.</li>
         </ol>
       </section>
     </main>
 
     <footer class="footer">
-      <p>Made for safe club resource sharing with Hack Club Auth.</p>
+      <p>Made for simple, safe website sharing.</p>
     </footer>
 
     <script src="script.js"></script>

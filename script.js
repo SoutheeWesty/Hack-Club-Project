@@ -6,10 +6,10 @@ const resources = [
     tags: ["docs", "html", "javascript"],
   },
   {
-    title: "Hack Club Workshops",
-    description: "Project-based coding workshops made for students and clubs.",
-    href: "https://workshops.hackclub.com/",
-    tags: ["hack club", "projects", "learning"],
+    title: "CodePen",
+    description: "A quick place to prototype front-end ideas and share small website demos.",
+    href: "https://codepen.io/",
+    tags: ["frontend", "projects", "sharing"],
   },
   {
     title: "Scratch",
@@ -37,15 +37,9 @@ const resources = [
   },
 ];
 
-const authBaseUrl = "https://auth.hackclub.com/oauth/authorize";
-
 const resourceGrid = document.querySelector("#resourceGrid");
 const resourceSearch = document.querySelector("#resourceSearch");
-const authForm = document.querySelector("#authForm");
-const authMessage = document.querySelector("#authMessage");
-const clientIdInput = document.querySelector("#clientId");
-const redirectUriInput = document.querySelector("#redirectUri");
-const scopesInput = document.querySelector("#scopes");
+const loginMessage = document.querySelector("#loginMessage");
 const copyStepsButton = document.querySelector("#copySteps");
 const copyMessage = document.querySelector("#copyMessage");
 
@@ -84,44 +78,16 @@ function renderResources(filter = "") {
   });
 }
 
-function setDefaultRedirectUri() {
-  const currentUrl = new URL(window.location.href);
-  currentUrl.search = "";
-  currentUrl.hash = "";
-  redirectUriInput.value = currentUrl.toString();
-}
-
-function showAuthorizationCodeMessage() {
+function showLoginMessage() {
   const params = new URLSearchParams(window.location.search);
-  const code = params.get("code");
+  const login = params.get("login");
 
-  if (!code) {
+  if (!login || !loginMessage) {
     return;
   }
 
-  authMessage.textContent =
-    "Hack Club returned an authorization code. Send it to your backend callback to finish sign-in securely.";
-}
-
-function openHackClubSignIn(event) {
-  event.preventDefault();
-
-  const clientId = clientIdInput.value.trim();
-  const redirectUri = redirectUriInput.value.trim();
-  const scopes = scopesInput.value.trim();
-
-  if (!clientId || !redirectUri) {
-    authMessage.textContent = "Add your Hack Club client ID and redirect URI first.";
-    return;
-  }
-
-  const authUrl = new URL(authBaseUrl);
-  authUrl.searchParams.set("client_id", clientId);
-  authUrl.searchParams.set("redirect_uri", redirectUri);
-  authUrl.searchParams.set("response_type", "code");
-  authUrl.searchParams.set("scope", scopes || "openid profile email");
-
-  window.location.href = authUrl.toString();
+  loginMessage.textContent =
+    login === "success" ? "You are logged in." : "You have been logged out.";
 }
 
 async function copyFriendSteps() {
@@ -141,9 +107,7 @@ resourceSearch.addEventListener("input", (event) => {
   renderResources(event.target.value);
 });
 
-authForm.addEventListener("submit", openHackClubSignIn);
 copyStepsButton.addEventListener("click", copyFriendSteps);
 
-setDefaultRedirectUri();
-showAuthorizationCodeMessage();
+showLoginMessage();
 renderResources();

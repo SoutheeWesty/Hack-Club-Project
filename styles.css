@@ -81,6 +81,13 @@ a {
   text-decoration: none;
 }
 
+.nav-links .nav-login {
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  background: var(--ink);
+  color: #fff;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
@@ -133,7 +140,8 @@ h3 {
 .hero-actions,
 .section-heading,
 .friend-steps,
-.auth-form {
+.auth-form,
+.login-card {
   display: flex;
   gap: 1rem;
 }
@@ -328,11 +336,39 @@ input {
   flex-direction: column;
 }
 
+.login-card {
+  flex-direction: column;
+}
+
 .auth-form label {
   display: grid;
   gap: 0.35rem;
   color: var(--muted);
   font-weight: 800;
+}
+
+.env-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.env-list div {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.9rem;
+  background: #fff;
+}
+
+.env-list dt {
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.env-list dd {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .form-message {
